@@ -89,7 +89,7 @@ export default function QuoteForm() {
     <form className="quote-form" ref={formRef} onSubmit={form.handleSubmit} noValidate
       aria-labelledby="enquiry-form-title" aria-busy={isSubmitting}>
       <h3 id="enquiry-form-title" className="wide">Request a quote</h3>
-      <p className="form-hint wide" id="contact-hint">Name and part are required. Provide an email or phone number.</p>
+      <p className="form-hint wide">Name, email, phone number and part are required.</p>
       <QuoteFields form={form} nameField={nameField} />
       {message && <p className="form-error wide" role="alert" tabIndex={-1} ref={alert}>{message}</p>}
       <div className="wide">

@@ -11,6 +11,7 @@ const sample = {
   requestId: '11111111-1111-4111-8111-111111111111',
   name: 'Sample Buyer',
   email: 'buyer@example.com',
+  phone: '+91 98765 43210',
   part: 'V-belts',
   quantity: '2',
 };

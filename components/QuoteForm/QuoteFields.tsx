@@ -12,18 +12,16 @@ type FieldProps = Omit<ComponentPropsWithoutRef<'input'>, 'name' | 'form'> & {
   label: string;
   wide?: boolean;
   inputRef?: Ref<HTMLInputElement>;
-  hint?: string;
 };
 
-function fieldState(form: Form, name: QuoteField, hint?: string) {
+function fieldState(form: Form, name: QuoteField) {
   const error = form.touched[name] ? form.errors[name] : undefined;
   const id = 'quote-' + name;
-  const describedBy = [hint, error && id + '-error'].filter(Boolean).join(' ');
-  return { id, error, attributes: { id, 'aria-invalid': Boolean(error), 'aria-describedby': describedBy || undefined } };
+  return { id, error, attributes: { id, 'aria-invalid': Boolean(error), 'aria-describedby': error ? id + '-error' : undefined } };
 }
 
-function QuoteInput({ form, name, label, wide, inputRef, hint, ...input }: FieldProps) {
-  const { error, id, attributes } = fieldState(form, name, hint);
+function QuoteInput({ form, name, label, wide, inputRef, ...input }: FieldProps) {
+  const { error, id, attributes } = fieldState(form, name);
   return (
     <div className={wide ? 'quote-field wide' : 'quote-field'}>
       <label htmlFor={id}>{label}</label>
@@ -54,9 +52,9 @@ export default function QuoteFields({ form, nameField }: { form: Form; nameField
     <>
       <QuoteInput form={form} name="name" label="Your name" wide inputRef={nameField} required
         autoComplete="name" maxLength={enquiryLimits.name} placeholder="e.g. Priya Sharma" />
-      <QuoteInput form={form} name="email" label="Email" type="email" autoComplete="email" hint="contact-hint"
+      <QuoteInput form={form} name="email" label="Email" type="email" autoComplete="email" required
         maxLength={enquiryLimits.email} placeholder="e.g. priya@example.com" />
-      <QuoteInput form={form} name="phone" label="Phone" type="tel" autoComplete="tel" hint="contact-hint"
+      <QuoteInput form={form} name="phone" label="Phone" type="tel" autoComplete="tel" required
         maxLength={enquiryLimits.phone} placeholder="e.g. +91 98765 43210" />
       <PartPicker form={form} />
       <QuoteInput form={form} name="size" label="Size or specification" maxLength={enquiryLimits.size}

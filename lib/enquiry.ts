@@ -35,11 +35,11 @@ export function validateEnquiry(input: unknown): Validation {
 
   if (fields.website) return { error: 'The enquiry could not be accepted.' };
   if (!fields.name || !fields.part) return { error: 'Enter your name and the part you need.' };
-  if (!fields.email && !fields.phone) return { error: 'Enter an email address or phone number so we can reply.' };
-  if (fields.email && !enquiryEmailPattern.test(fields.email)) {
+  if (!fields.email || !fields.phone) return { error: 'Enter both your email address and phone number.' };
+  if (!enquiryEmailPattern.test(fields.email)) {
     return { error: 'Check your email address and try again.' };
   }
-  if (fields.phone && !isEnquiryPhone(fields.phone)) {
+  if (!isEnquiryPhone(fields.phone)) {
     return { error: 'Enter a phone number with 7 to 15 digits.' };
   }
   if (fields.quantity && !enquiryQuantityPattern.test(fields.quantity)) {

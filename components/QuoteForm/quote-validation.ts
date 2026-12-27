@@ -35,8 +35,10 @@ function limited(label: string, maximum: number) {
 export const quoteValidation = object({
   name: limited('Name', enquiryLimits.name).required('Enter your name.'),
   email: limited('Email', enquiryLimits.email)
+    .required('Enter your email address.')
     .matches(enquiryEmailPattern, { message: 'Enter a valid email address.', excludeEmptyString: true }),
   phone: limited('Phone', enquiryLimits.phone)
+    .required('Enter your phone number.')
     .test('phone', 'Enter a phone number with 7 to 15 digits.', value => !value || isEnquiryPhone(value)),
   partChoice: string().required('Select a category or part.'),
   customPart: string().when('partChoice', {
@@ -47,6 +49,4 @@ export const quoteValidation = object({
   quantity: string().trim()
     .matches(enquiryQuantityPattern, { message: 'Enter a whole quantity between 1 and 9,999,999.', excludeEmptyString: true }),
   notes: limited('Additional details', enquiryLimits.notes),
-}).test('contact', 'Enter either an email address or a phone number.', function (values) {
-  return Boolean(values?.email?.trim() || values?.phone?.trim()) || this.createError({ path: 'email' });
 });

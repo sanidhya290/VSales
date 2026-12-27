@@ -10,16 +10,20 @@ const input = {
   requestId: '11111111-1111-4111-8111-111111111111',
   name: 'Test Customer',
   email: 'test@example.com',
+  phone: '+91 98765 43210',
   part: 'M8 Allen bolts',
   quantity: '12',
 };
 
-test('an accepted enquiry includes a contact and a reference', () => {
+test('an accepted enquiry includes both contact fields and a reference', () => {
   const { enquiry } = validateEnquiry(input);
   assert.ok(enquiry);
   assert.equal(enquiry.id, input.requestId);
   assert.equal(enquiry.email, input.email);
-  assert.ok(validateEnquiry({ ...input, email: '' }).error);
+  assert.equal(enquiry.phone, input.phone);
+  for (const field of ['email', 'phone']) {
+    assert.match(validateEnquiry({ ...input, [field]: ' ' }).error ?? '', /both your email address and phone number/);
+  }
   assert.ok(validateEnquiry({ ...input, quantity: '2.5' }).error);
   assert.ok(validateEnquiry({ ...input, website: 'spam' }).error);
 });

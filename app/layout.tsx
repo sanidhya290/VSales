@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: { default: 'Vinayak Sales | Industrial Supplies in Indore', template: '%s | Vinayak Sales' },
   description: 'Fasteners, trolley wheels, pipes, hoses and industrial spares from Vinayak Sales in Indore.',
   robots: { index: Boolean(siteUrl), follow: true },
+  verification: { google: 'FmqieuKE50pgIYK-Gtn9XPxf08I-a2lKhB-ZUkwp4JQ' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

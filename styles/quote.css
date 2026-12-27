@@ -1,0 +1,123 @@
+.quote {
+  background: #eaf4e5;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px,6vw,85px);
+  align-items: start;
+}
+
+.quote-intro {
+  padding-top: clamp(0px,2vw,28px);
+}
+
+.quote h2+p {
+  margin-top: 14px;
+  max-width: 420px;
+  color: var(--muted);
+}
+
+.quote address {
+  display: grid;
+  gap: 6px;
+  margin-top: 21px;
+  font-style: normal;
+  font-size: 15px;
+}
+
+.quote address a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.quote-form,.quote-confirmation {
+  padding: clamp(17px,3.5vw,41px);
+  background: white;
+  border: 1px solid #c7d7c0;
+  border-radius: 19px;
+}
+
+.quote-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.quote-form h3,.quote-confirmation h3 {
+  font-size: clamp(27px,3.8vw,48px);
+}
+
+.quote-form .wide {
+  grid-column: 1/-1;
+}
+
+.quote-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quote-form input,.quote-form textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 9px;
+  color: var(--ink);
+  border: 1px solid #a5b79d;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.quote-form textarea {
+  resize: vertical;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form-error {
+  padding: 9px 11px;
+  background: #fbeae5;
+  color: #7a2617;
+  border-radius: 6px;
+}
+
+.quote-confirmation p {
+  margin-top: 11px;
+}
+
+.quote-confirmation .reference {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quote-confirmation button {
+  margin-top: 17px;
+}
+
+.quote-form button:disabled {
+  cursor: wait;
+  opacity: .75;
+  transform: none;
+}
+
+@media(max-width:710px) {
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:390px) {
+  .quote-form {
+    grid-template-columns: minmax(0,1fr);
+  }
+}

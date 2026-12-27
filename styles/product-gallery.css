@@ -1,0 +1,139 @@
+.gallery-frame {
+  border: 1px solid #c3d2bd;
+  border-radius: 15px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.gallery-image {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: #e4eee0;
+  border: 0;
+  padding: 0;
+  position: relative;
+}
+
+.gallery-image:focus-visible {
+  outline-offset: -4px;
+}
+
+.gallery-image img {
+  display: block;
+  width: 100%;
+  height: clamp(205px,28vw,380px);
+  object-fit: contain;
+}
+
+.gallery-image span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px 10px;
+  border: 1px solid #afc3a7;
+  background: white;
+  color: var(--ink);
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 740;
+}
+
+.gallery-image:hover span {
+  background: var(--mint);
+}
+
+.gallery-frame figcaption {
+  padding: 10px 13px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gallery-frame figcaption strong {
+  color: var(--ink);
+  margin-right: 5px;
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.gallery-thumbs button {
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr);
+  gap: 6px;
+  align-items: center;
+  min-height: 49px;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #a9bea2;
+  border-radius: 8px;
+  padding: 3px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+.gallery-thumbs button:hover,.gallery-thumbs button[aria-pressed=true] {
+  background: #dcebd6;
+  border-color: #73956a;
+}
+
+.gallery-thumbs img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.gallery-note {
+  margin-top: 6px;
+  color: #495d45;
+  font-size: 12px;
+}
+
+.gallery-dialog {
+  width: min(92vw,720px);
+  max-height: 92vh;
+  border: 1px solid #b9cdb2;
+  border-radius: 15px;
+  padding: 14px;
+  background: #f7fbf6;
+  color: var(--ink);
+}
+
+.gallery-dialog::backdrop {
+  background: #101911b8;
+}
+
+.gallery-dialog-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.gallery-dialog>img {
+  display: block;
+  width: 100%;
+  height: min(70vh,640px);
+  object-fit: contain;
+}
+
+@media(max-width:400px) {
+  .gallery-thumbs button {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .gallery-thumbs img {
+    width: 100%;
+    height: 43px;
+  }
+}

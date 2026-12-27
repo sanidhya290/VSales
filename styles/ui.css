@@ -1,0 +1,140 @@
+.header {
+  background: #fff;
+  color: var(--ink);
+  border-bottom: 1px solid #dbe5d7;
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 73px;
+  align-items: center;
+  gap: 17px;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(15px,3vw,32px);
+  font-size: 14px;
+}
+
+.header nav a {
+  padding-block: 10px;
+  color: #384735;
+}
+
+.header nav a:hover,.header nav a[aria-current],.pills a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  font-size: 20px;
+  font-weight: 830;
+  letter-spacing: -.046em;
+  white-space: nowrap;
+}
+
+.brand span {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 8px;
+  background: #d9edcf;
+  color: #1c3518;
+  font-size: 13px;
+}
+
+.header .button {
+  justify-self: end;
+  min-height: 41px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: background .2s,color .2s;
+}
+
+.button-outline {
+  border-color: #7f9479;
+}
+
+.button-outline:hover {
+  background: #dcebd7;
+  color: var(--ink);
+}
+
+.button-dark {
+  background: var(--ink);
+  color: white;
+}
+
+.button-dark:hover {
+  background: #354533;
+}
+
+.text-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  font-weight: 730;
+}
+
+.actions,.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px 19px;
+}
+
+.section-heading {
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
+}
+
+.pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pills li {
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+
+.missing-page p:not(.eyebrow) {
+  max-width: 48ch;
+  margin: 16px 0 20px;
+}
+
+@media(max-width:670px) {
+  .header-row {
+    min-height: 61px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}

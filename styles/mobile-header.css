@@ -1,0 +1,32 @@
+@media(max-width:670px) {
+  .header .header-row {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 0 11px;
+    padding-top: 7px;
+  }
+  .header-row .brand {
+    min-height: 42px;
+  }
+  .header-row nav {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1/-1;
+    gap: 18px;
+    align-items: center;
+    border-top: 1px solid #d8e4d3;
+    margin-top: 5px;
+  }
+  .header-row nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding-block: 6px;
+  }
+  .header-row .button {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    min-height: 40px;
+  }
+}

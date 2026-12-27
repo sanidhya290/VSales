@@ -1,0 +1,19 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 22
+        - npm ci
+    build:
+      commands:
+        - env | grep -E '^(SITE_URL|ENQUIRY_TABLE|ENQUIRY_AWS_REGION|ENQUIRY_EMAIL_FROM|ENQUIRY_EMAIL_TO)=' >> .env.production || true
+        - npm run check
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*

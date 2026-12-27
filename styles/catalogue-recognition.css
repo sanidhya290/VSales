@@ -1,0 +1,71 @@
+.clue-search {
+  margin-top: 13px;
+}
+
+.clue-search p {
+  font-size: 14px;
+  font-weight: 740;
+  margin-bottom: 6px;
+}
+
+.clue-search>div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.clue-search button {
+  min-height: 37px;
+  padding: 5px 9px;
+  border: 1px solid #a9bea2;
+  color: var(--ink);
+  background: #fcfefa;
+  border-radius: 20px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.clue-search button:hover {
+  border-color: #668d5d;
+  background: var(--mint);
+}
+
+.catalogue-card .catalogue-group-header {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 11px;
+  align-items: center;
+}
+
+.catalogue-group-header img {
+  display: block;
+  width: clamp(62px,8vw,99px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.catalogue-group-header p {
+  color: #486043;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.product-links strong {
+  font-weight: 680;
+}
+
+.product-links small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media(max-width:500px) {
+  .clue-search button {
+    min-height: 40px;
+  }
+}

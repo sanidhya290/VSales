@@ -1,0 +1,43 @@
+.quote .contact-details {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.contact-details>div {
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr);
+  align-items: start;
+  gap: 11px;
+}
+
+.contact-details>div>span:last-child>* {
+  display: block;
+}
+
+.contact-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 9px;
+  color: #284824;
+  background: #d5e8cf;
+}
+
+.contact-details small {
+  font-weight: 760;
+  color: #40543b;
+  font-size: 12px;
+  margin-bottom: 1px;
+}
+
+.contact-details a {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.contact-details a:hover {
+  color: #315b2d;
+}

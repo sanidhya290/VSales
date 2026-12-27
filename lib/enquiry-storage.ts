@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { ConditionalCheckFailedException, DynamoDBClient, PutItemCommand } from '@aws-sdk/client-dynamodb';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 import { business } from './business.ts';
+import { sendToFormspree } from './enquiry-formspree.ts';
 import { saveLocalEnquiry } from './enquiry-local.ts';
 import type { Enquiry, StoredEnquiry } from './enquiry.ts';
 
@@ -66,6 +67,12 @@ export async function storeEnquiry(data: Enquiry) {
         console.error('SES notification unsuccessful for stored enquiry', enquiry.id);
       }
     }
+    return;
+  }
+
+  const formspreeId = process.env.FORMSPREE_FORM_ID?.trim();
+  if (formspreeId) {
+    await sendToFormspree(formspreeId, enquiry, process.env.SITE_URL?.trim());
     return;
   }
 

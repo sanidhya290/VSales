@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useFormik } from 'formik';
 import QuoteFields from './QuoteFields';
 import { enquiryPayload, initialQuoteValues, prefillPart, quoteValidation, type QuoteValues } from './quote-validation';
+import { submitQuote } from './submit-quote';
 
 export default function QuoteForm() {
   const [message, setMessage] = useState('');
@@ -49,18 +50,12 @@ export default function QuoteForm() {
     submitting.current = true;
     setMessage('');
     try {
-      const response = await fetch('/api/enquiries/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, requestId: submission.current.id }),
-      });
-      const result: { message?: unknown; id?: unknown } = await response.json();
-      if (!response.ok || typeof result.id !== 'string') {
-        setMessage(typeof result.message === 'string' && result.message
-          ? result.message : 'We couldn’t save your enquiry. Please try again.');
-        return;
-      }
-      setReference(result.id);
+      const result = await submitQuote(
+        { ...values, requestId: submission.current.id },
+        process.env.NEXT_PUBLIC_QUOTE_FORMSPREE_ID,
+      );
+      if (result.id !== undefined) setReference(result.id);
+      else setMessage(result.message);
     } catch {
       setMessage('We couldn’t confirm your submission. Try again or call us directly.');
     } finally {

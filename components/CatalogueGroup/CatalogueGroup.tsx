@@ -1,6 +1,6 @@
 import './CatalogueGroup.css';
 import './catalogue-product-links.css';
-import { productPath, type Product, type ProductGroup } from '../../lib/catalog';
+import { categoryPath, productPath, type Product, type ProductGroup } from '../../lib/catalog';
 import { identification } from '../../lib/product-guide';
 import { familyDetails } from '../../lib/product-media';
 
@@ -29,7 +29,7 @@ export default function CatalogueGroup({ group, collapsed, showHeading, describe
       <header className="catalogue-group-header">
         <img src={'/images/' + group.id + '.jpg'} alt="" width="525" height="525" loading="lazy" />
         <div>
-          {showHeading && <h3 id={'heading-' + group.id}>{group.title}</h3>}
+          {showHeading && <h3 id={'heading-' + group.id}><a href={categoryPath(group.id)}>{group.title}</a></h3>}
           <p>{familyDetails[group.id].clue}</p>
           {showHeading && <span>{group.items.length} {group.items.length === 1 ? 'item' : 'items'}</span>}
         </div>

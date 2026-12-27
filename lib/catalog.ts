@@ -63,6 +63,7 @@ export type Product = (typeof products)[number];
 export type RangeId = ProductGroup['id'];
 
 export const productPath = (slug: string) => '/products/' + slug + '/';
+export const categoryPath = (id: RangeId) => '/products/category/' + id + '/';
 
 export function searchProducts(query: string) {
   const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

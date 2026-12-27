@@ -1,4 +1,5 @@
-import { groups, type RangeId } from './catalog.ts';
+import { groups } from './catalog.ts';
+export { categoryPath as rangePath } from './catalog.ts';
 
 export const mainRanges = [
   { id: 'fasteners', label: 'Fasteners', examples: 'Nuts, bolts, washers and clips' },
@@ -19,7 +20,3 @@ export const featuredRanges = [...mainRanges, ...additionalRanges].map(range => 
 });
 
 export type FeaturedRange = (typeof featuredRanges)[number];
-
-export function rangePath(id: RangeId) {
-  return '/products/?range=' + encodeURIComponent(id) + '#catalogue-results';
-}

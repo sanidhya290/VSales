@@ -3,7 +3,7 @@ import Explorer from '../components/Explorer/Explorer';
 import Stock from '../components/Stock/Stock';
 import Quote from '../components/Quote/Quote';
 import { business } from '../lib/business';
-import { pageMetadata, siteUrl } from '../lib/seo';
+import { pageMetadata, siteUrl, structuredData } from '../lib/seo';
 
 export const metadata = pageMetadata('Industrial Fasteners, Wheels & Pipes in Indore',
   'Browse fasteners, caster wheels, pipes, hoses, tools and industrial spares from Vinayak Sales in Indore.', '/');
@@ -11,8 +11,11 @@ export const metadata = pageMetadata('Industrial Fasteners, Wheels & Pipes in In
 const company = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': siteUrl ? siteUrl + '/#business' : undefined,
   name: business.name,
-  url: siteUrl || undefined,
+  url: siteUrl ? siteUrl + '/' : undefined,
+  image: siteUrl ? siteUrl + '/images/home-hero.jpg' : undefined,
+  logo: siteUrl ? siteUrl + '/icon.png' : undefined,
   telephone: business.phone,
   email: business.email,
   address: {
@@ -26,7 +29,7 @@ const company = {
 };
 
 export default function Home() {
-  const json = JSON.stringify(company).replace(/</g, '\\u003c');
+  const json = structuredData(company);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />

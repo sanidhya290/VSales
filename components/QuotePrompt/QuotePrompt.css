@@ -1,0 +1,53 @@
+.quote-prompt {
+  position: fixed;
+  z-index: 4;
+  inset-inline-end: clamp(12px, 3vw, 30px);
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  width: min(318px, calc(100% - 24px));
+  padding: 16px;
+  border: 1px solid #b7cbb0;
+  border-radius: 14px;
+  background: #f3f8ef;
+  color: var(--ink);
+  box-shadow: 0 10px 28px #15241124;
+}
+
+.quote-prompt h2 {
+  padding-inline-end: 26px;
+  font-size: 21px;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.quote-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.quote-prompt-actions .button {
+  min-height: 40px;
+}
+
+.quote-prompt-close {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.quote-prompt-close:hover {
+  background: #e0ecda;
+}

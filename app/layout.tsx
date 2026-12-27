@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { siteUrl } from '../lib/seo';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
+import QuotePrompt from '../components/QuotePrompt/QuotePrompt';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
+          <QuotePrompt />
         </AppRouterCacheProvider>
       </body>
     </html>

@@ -1,7 +1,4 @@
-import { maxEnquiryBytes, validateEnquiry } from '../../../lib/enquiry.ts';
-import { storeEnquiry } from '../../../lib/enquiry-storage.ts';
-
-export const runtime = 'nodejs';
+import { maxEnquiryBytes, validateEnquiry, type Enquiry } from './enquiry.ts';
 
 function reply(body: { message: string } | { id: string }, status: number) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -32,14 +29,20 @@ async function parseBody(request: Request): Promise<unknown> {
   }
 }
 
-export async function POST(request: Request) {
+export async function handleEnquiry(
+  request: Request,
+  store: (enquiry: Enquiry) => Promise<void>,
+  additionalOrigins: string[] = [],
+) {
+  if (request.method !== 'POST') {
+    return Response.json({ message: 'Use the enquiry form.' }, {
+      status: 405, headers: { Allow: 'POST', 'Cache-Control': 'no-store' },
+    });
+  }
+
   const origin = request.headers.get('origin');
-  const siteOrigin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : null;
   const isExternal = request.headers.get('sec-fetch-site') === 'cross-site';
-  const localOrigin = process.env.NODE_ENV !== 'production'
-    ? 'http://' + request.headers.get('host')
-    : null;
-  if (isExternal || (origin && ![new URL(request.url).origin, siteOrigin, localOrigin].includes(origin))) {
+  if (isExternal || (origin && ![new URL(request.url).origin, ...additionalOrigins].includes(origin))) {
     return reply({ message: 'Submit the enquiry from the Vinayak Sales website.' }, 403);
   }
 
@@ -50,7 +53,7 @@ export async function POST(request: Request) {
   if (error !== undefined) return reply({ message: error }, 400);
 
   try {
-    await storeEnquiry(enquiry);
+    await store(enquiry);
   } catch {
     console.error('Vinayak Sales enquiry storage was unavailable.');
     return reply({ message: 'We couldn’t save your enquiry. Try again or call +91 98260 66251.' }, 503);

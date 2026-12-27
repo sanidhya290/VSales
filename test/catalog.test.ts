@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groups, products, productPath, searchProducts } from '../lib/catalog.ts';
+import { categoryPath, groups, products, productPath, searchProducts } from '../lib/catalog.ts';
 import { quoteEmail } from '../lib/business.ts';
 
 test('the catalogue exposes 92 unique product routes', () => {
@@ -8,6 +8,7 @@ test('the catalogue exposes 92 unique product routes', () => {
   assert.equal(products.length, 92);
   assert.equal(new Set(products.map(product => product.slug)).size, 92);
   assert.equal(productPath('trolley-wheels'), '/products/trolley-wheels/');
+  assert.equal(new Set(groups.map(group => categoryPath(group.id))).size, 9);
 });
 
 test('catalogue search covers multiple terms and product aliases', () => {

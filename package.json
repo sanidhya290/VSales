@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cloudflare": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build-cloudflare.ts",
     "check": "npm run typecheck && node --experimental-strip-types --disable-warning=ExperimentalWarning --test",
     "typecheck": "tsc --noEmit"
   },
@@ -30,6 +31,7 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.172.1"
   }
 }

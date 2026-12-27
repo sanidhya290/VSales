@@ -4,7 +4,14 @@ Next.js website for an industrial stockist in Indore. The app includes 92 produc
 
 ## Run locally
 
-Use Node.js 22. Run `npm ci` and `npm run dev`. Run `npm run check` to verify catalogue search, quote generation and enquiry rules. Run `npm run build` to build the production app.
+Use Node.js 22. Run `npm ci` and `npm run dev`. Run `npm run check` for strict type checking and the catalogue and enquiry tests. Run `npm run build` to build the production app.
+
+## Project structure
+
+- `app/` contains the Next.js routes, metadata and shared plain CSS.
+- `components/` contains a folder per component. For example, `components/Hero/` contains `Hero.tsx` and `Hero.css`. Each component imports its own styles.
+- `lib/` contains typed catalogue data, enquiry validation and AWS integrations.
+- `test/` contains the TypeScript tests.
 
 Local development saves each enquiry as a reference-named JSON file under `.enquiries/`. This directory is ignored by Git and sits outside the public web root. Local enquiries are available as files and do not send email.
 

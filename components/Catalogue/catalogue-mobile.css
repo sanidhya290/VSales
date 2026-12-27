@@ -1,0 +1,30 @@
+@media(max-width:720px) {
+  .catalogue-search {
+    margin-top: 16px;
+  }
+  .catalogue-featured {
+    gap: 7px;
+  }
+  .catalogue-featured button {
+    display: flex;
+    align-items: stretch;
+    justify-content: start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0 0 9px;
+    min-height: 0;
+  }
+  .catalogue-featured button>span {
+    padding-inline: 8px;
+  }
+  .catalogue-featured button>span:last-child,.catalogue-featured small {
+    display: none;
+  }
+  .catalogue-featured img {
+    height: 56px;
+    min-height: 0;
+  }
+  .catalogue-featured strong {
+    font-size: 13px;
+  }
+}

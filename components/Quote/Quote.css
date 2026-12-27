@@ -1,0 +1,40 @@
+.quote {
+  background: #eaf4e5;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px,6vw,85px);
+  align-items: start;
+}
+
+.quote-intro {
+  padding-top: clamp(0px,2vw,28px);
+}
+
+.quote h2+p {
+  margin-top: 14px;
+  max-width: 420px;
+  color: var(--muted);
+}
+
+.quote address {
+  display: grid;
+  gap: 6px;
+  margin-top: 21px;
+  font-style: normal;
+  font-size: 15px;
+}
+
+.quote address a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:710px) {
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+}

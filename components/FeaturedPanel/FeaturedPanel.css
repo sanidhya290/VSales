@@ -1,0 +1,16 @@
+.featured-panel {
+  margin-block: 18px;
+}
+
+.featured-panel:not([hidden]) {
+  animation: arrive .32s var(--ease) both;
+}
+
+.featured-panel p {
+  margin-block: 12px;
+  color: var(--muted);
+}
+
+.featured-panel .actions {
+  margin-top: 15px;
+}

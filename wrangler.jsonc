@@ -3,6 +3,7 @@
   "name": "vinayak-sales",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["fetch_redirect_error"],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",

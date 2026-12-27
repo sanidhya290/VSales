@@ -1,5 +1,6 @@
 import './Footer.css';
 import { business } from '../../lib/business';
+import ContactIcon from '../ContactDetails/ContactIcon';
 
 export default function Footer() {
   return (
@@ -15,9 +16,9 @@ export default function Footer() {
           <a href="/#quote">Request a quote</a>
         </nav>
         <address>
-          <a href={'tel:' + business.phone}>{business.displayPhone}</a>
-          <a href={'mailto:' + business.email}>{business.email}</a>
-          <span>7/1 Maharani Road, Indore {business.postcode}</span>
+          <a href={'tel:' + business.phone}><ContactIcon type="phone" size={17} />{business.displayPhone}</a>
+          <a href={'mailto:' + business.email}><ContactIcon type="mail" size={17} />{business.email}</a>
+          <span><ContactIcon type="location" size={17} />7/1 Maharani Road, Indore {business.postcode}</span>
         </address>
       </div>
     </footer>

@@ -1,0 +1,47 @@
+.quote-part-picker .MuiOutlinedInput-root {
+  min-height: 45px;
+  padding-block: 2px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.quote-part-picker .MuiOutlinedInput-notchedOutline {
+  border-color: #a5b79d;
+}
+
+.quote-part-picker .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #688f51;
+}
+
+.quote-part-picker .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline {
+  border-color: #9b3a2b;
+}
+
+.quote-part-picker input::placeholder {
+  color: #5d7058;
+  opacity: 1;
+}
+
+.quote-part-options .MuiAutocomplete-paper {
+  color: var(--ink);
+  font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+.quote-part-options .MuiAutocomplete-listbox {
+  max-height: min(320px, 45dvh);
+}
+
+.quote-part-options .MuiAutocomplete-groupLabel {
+  color: var(--muted);
+  background: #f2f7ef;
+}
+
+.quote-part-options .MuiAutocomplete-groupLabel:empty {
+  display: none;
+}
+
+.quote-part-options .MuiAutocomplete-option.Mui-focused,
+.quote-part-options .MuiAutocomplete-option[aria-selected="true"] {
+  background: #e8f6dc;
+}

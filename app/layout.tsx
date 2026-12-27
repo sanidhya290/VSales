@@ -1,6 +1,7 @@
 import './base.css';
 import './ui.css';
 import './accessibility.css';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { siteUrl } from '../lib/seo';
@@ -18,10 +19,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
       <body>
-        <a className="skip" href="#main">Skip to content</a>
-        <Header />
-        <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+          <a className="skip" href="#main">Skip to content</a>
+          <Header />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

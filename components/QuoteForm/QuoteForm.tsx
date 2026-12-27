@@ -1,23 +1,30 @@
 'use client';
 
 import './QuoteForm.css';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useFormik } from 'formik';
+import QuoteFields from './QuoteFields';
+import { enquiryPayload, initialQuoteValues, prefillPart, quoteValidation, type QuoteValues } from './quote-validation';
 
 export default function QuoteForm() {
-  const [part, setPart] = useState('');
-  const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
   const [reference, setReference] = useState('');
   const submission = useRef<{ fingerprint: string; id: string } | null>(null);
   const submitting = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const lastInvalidSubmission = useRef(0);
   const alert = useRef<HTMLParagraphElement>(null);
   const confirmation = useRef<HTMLDivElement>(null);
   const nameField = useRef<HTMLInputElement>(null);
   const returnToForm = useRef(false);
 
+  const form = useFormik({ initialValues: initialQuoteValues, validationSchema: quoteValidation, onSubmit: submit });
+  const { errors, isSubmitting, isValidating, resetForm, setValues, submitCount } = form;
+
   useEffect(() => {
-    setPart((new URLSearchParams(window.location.search).get('part') || '').slice(0, 160));
-  }, []);
+    const part = new URLSearchParams(window.location.search).get('part');
+    if (part) void setValues(values => ({ ...values, ...prefillPart(part) }), false);
+  }, [setValues]);
   useEffect(() => {
     if (message) alert.current?.focus();
     if (reference) confirmation.current?.focus();
@@ -26,22 +33,20 @@ export default function QuoteForm() {
       nameField.current?.focus();
     }
   }, [message, reference]);
+  useEffect(() => {
+    if (isSubmitting || isValidating || submitCount <= lastInvalidSubmission.current || !Object.keys(errors).length) return;
+    lastInvalidSubmission.current = submitCount;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors, isSubmitting, isValidating, submitCount]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function submit(formValues: QuoteValues) {
     if (submitting.current) return;
-    const values = Object.fromEntries(new FormData(event.currentTarget));
-    if (!String(values.email ?? '').trim() && !String(values.phone ?? '').trim()) {
-      setMessage('Enter either an email address or a phone number.');
-      return;
-    }
-
+    const values = enquiryPayload(formValues);
     const fingerprint = JSON.stringify(values);
     if (submission.current?.fingerprint !== fingerprint) {
       submission.current = { fingerprint, id: crypto.randomUUID() };
     }
     submitting.current = true;
-    setPending(true);
     setMessage('');
     try {
       const response = await fetch('/api/enquiries/', {
@@ -60,7 +65,6 @@ export default function QuoteForm() {
       setMessage('We couldn’t confirm your submission. Try again or call us directly.');
     } finally {
       submitting.current = false;
-      setPending(false);
     }
   }
 
@@ -72,8 +76,9 @@ export default function QuoteForm() {
         <p className="reference">Reference <strong>{reference}</strong></p>
         <button type="button" className="button button-dark" onClick={() => {
           submission.current = null;
+          lastInvalidSubmission.current = 0;
           returnToForm.current = true;
-          setPart('');
+          resetForm();
           setReference('');
         }}>Send another enquiry</button>
       </div>
@@ -81,22 +86,15 @@ export default function QuoteForm() {
   }
 
   return (
-    <form className="quote-form" onSubmit={submit} aria-labelledby="enquiry-form-title" aria-busy={pending}>
+    <form className="quote-form" ref={formRef} onSubmit={form.handleSubmit} noValidate
+      aria-labelledby="enquiry-form-title" aria-busy={isSubmitting}>
       <h3 id="enquiry-form-title" className="wide">Request a quote</h3>
       <p className="form-hint wide" id="contact-hint">Name and part are required. Provide an email or phone number.</p>
-      <label className="wide">Your name <input ref={nameField} name="name" autoComplete="name" required maxLength={100} /></label>
-      <label>Email <input name="email" type="email" autoComplete="email" maxLength={254} aria-describedby="contact-hint" /></label>
-      <label>Phone <input name="phone" type="tel" autoComplete="tel" maxLength={32} aria-describedby="contact-hint" /></label>
-      <label className="wide">Part or category <input name="part" value={part} onChange={event => setPart(event.target.value)}
-        required maxLength={160} placeholder="e.g. 100 mm swivel trolley wheel" /></label>
-      <label>Size or specification <input name="size" maxLength={160} /></label>
-      <label>Quantity <input name="quantity" type="number" min="1" max="9999999" step="1" /></label>
-      <label className="wide">Additional details <textarea name="notes" rows={3} maxLength={900} /></label>
-      <div hidden><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <QuoteFields form={form} nameField={nameField} />
       {message && <p className="form-error wide" role="alert" tabIndex={-1} ref={alert}>{message}</p>}
       <div className="wide">
-        <button className="button button-dark" disabled={pending} type="submit">
-          {pending ? 'Sending…' : 'Send enquiry ↗'}
+        <button className="button button-dark" disabled={isSubmitting} type="submit">
+          {isSubmitting ? 'Sending…' : 'Send enquiry ↗'}
         </button>
       </div>
     </form>

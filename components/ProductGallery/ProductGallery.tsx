@@ -22,7 +22,10 @@ export default function ProductGallery({ views, name }: { views: ProductView[]; 
           <img src={imagePath(view)} alt={view.alt} width="525" height="525" fetchPriority={index === 0 ? 'high' : 'auto'} />
           <span aria-hidden="true">View larger ↗</span>
         </button>
-        <figcaption aria-live="polite"><strong>{view.label}</strong> {view.caption}</figcaption>
+        <figcaption aria-live="polite">
+          <strong>{view.label}</strong>
+          <p>{view.caption}</p>
+        </figcaption>
       </figure>
       {views.length > 1 && (
         <div className="gallery-thumbs" role="group" aria-label="Product views">
@@ -34,7 +37,9 @@ export default function ProductGallery({ views, name }: { views: ProductView[]; 
           ))}
         </div>
       )}
-      <p className="gallery-note">Illustrative images. Check dimensions and markings before ordering.</p>
+      <p className="gallery-note">{views.some(photo => !photo.family)
+        ? 'Illustrative images. Check dimensions and markings before ordering.'
+        : 'Check dimensions and markings before ordering.'}</p>
       <dialog className="gallery-dialog" ref={dialog} onClose={() => opener.current?.focus()} aria-label={view.label}>
         <div className="gallery-dialog-header">
           <strong>{view.label}</strong>

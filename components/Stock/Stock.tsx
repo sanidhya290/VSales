@@ -1,4 +1,5 @@
 import './Stock.css';
+import { quotePath } from '../../lib/business';
 import { catalogueBrands, featuredBrands } from '../../lib/stock-brands';
 import BrandTile from '../BrandTile/BrandTile';
 
@@ -25,9 +26,9 @@ export default function Stock() {
         <div className="odd-size">
           <div>
             <h3>Need an odd-size part?</h3>
-            <p>Send the dimensions or a part number so we can check what fits.</p>
+            <p>Send the dimensions, markings or part number so we can check what fits.</p>
           </div>
-          <a href="#quote" className="button button-dark">Ask about a part <span aria-hidden="true">↗</span></a>
+          <a href={quotePath('Help identifying a part')} className="button button-dark">Ask about a part <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

@@ -59,7 +59,9 @@ export default async function Product({ params }: ProductPageProps) {
               {item.alias && <p className="product-alias">Also known as {item.alias}.</p>}
               <div className="actions">
                 <a className="button button-dark" href={quotePath(item.name)}>Request a quote ↗</a>
-                <a className="text-link" href="#identify">Help identify this part ↓</a>
+                <a className="button product-identify" href="#identify">
+                  How to identify it <span aria-hidden="true">↓</span>
+                </a>
               </div>
             </div>
             <ProductGallery views={views} name={item.name} />
@@ -68,7 +70,7 @@ export default async function Product({ params }: ProductPageProps) {
       </div>
       <div className="wrap product-sections">
         <ProductGuide item={item} guide={guide} />
-        <ProductComparison related={relatedProducts(item, group)} rangeLink={rangeLink} />
+        <ProductComparison related={relatedProducts(item, group)} rangeLink={rangeLink} group={group} />
       </div>
     </article>
   );

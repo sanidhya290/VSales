@@ -67,11 +67,18 @@ html {
 }
 
 .header-phone {
+  justify-content: center;
   gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #b6cdb0;
+  border-radius: 22px;
+  background: #e6f2df;
+  color: #264326;
   white-space: nowrap;
 }
 
-.header-phone:hover {
+.header .header-phone:hover {
+  background: #d4e8ca;
   text-decoration: underline;
   text-underline-offset: 4px;
 }

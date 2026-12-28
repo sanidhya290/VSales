@@ -53,31 +53,32 @@ export default function Explorer() {
     <section className="explorer section" id="explore" aria-labelledby="explore-title">
       <div className="wrap">
         <div className="section-heading">
-          <h2 id="explore-title">Explore product ranges</h2>
-          <a className="text-link" href="/products/">See all products ↗</a>
+          <h2 id="explore-title">Browse by product family</h2>
+          <a className="text-link" href="/products/">See all products <span aria-hidden="true">→</span></a>
         </div>
         {featured.map(range => <span className="jump-anchor" id={range.id} key={range.id} />)}
+        <div className="tabs range-tabs" role="tablist" aria-label="Featured products" onKeyDown={onKey}>
+          {featured.map((range, index) => (
+            <button type="button" role="tab" id={'tab-' + range.id} key={range.id}
+                    ref={element => { tabs.current[index] = element; }}
+                    aria-controls={'panel-' + range.id} aria-selected={active === index}
+                    tabIndex={active === index ? 0 : -1} onClick={() => select(index)}>
+              {range.label}
+            </button>
+          ))}
+        </div>
         <div className="deck">
           <figure className="stage" onTouchStart={event => { touchStart.current = event.touches[0]; }}
                   onTouchEnd={endSwipe} onTouchCancel={() => { touchStart.current = null; }}>
             <img key={selected.id} src={'/images/' + selected.id + '.jpg'} alt={selected.title}
                  width="525" height="525" loading="lazy" />
-            <figcaption aria-live="polite">{active + 1} / {featured.length} · {selected.label}</figcaption>
+            <figcaption>Product illustration</figcaption>
           </figure>
           <div className="deck-copy">
-            <div className="tabs" role="tablist" aria-label="Featured products" onKeyDown={onKey}>
-              {featured.map((range, index) => (
-                <button type="button" role="tab" id={'tab-' + range.id} key={range.id}
-                        ref={element => { tabs.current[index] = element; }}
-                        aria-controls={'panel-' + range.id} aria-selected={active === index}
-                        tabIndex={active === index ? 0 : -1} onClick={() => select(index)}>
-                  {range.label}
-                </button>
-              ))}
-            </div>
             {featured.map((range, index) => <FeaturedPanel range={range} hidden={active !== index} key={range.id} />)}
-            <div className="tabs stepper">
+            <div className="tabs stepper" aria-label="Change product family" role="group">
               <button type="button" onClick={() => select(active - 1)} aria-label="Previous product range">←</button>
+              <span aria-live="polite">{selected.label} · {active + 1} of {featured.length}</span>
               <button type="button" onClick={() => select(active + 1)} aria-label="Next product range">→</button>
             </div>
           </div>

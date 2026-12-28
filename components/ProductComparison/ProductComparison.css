@@ -41,13 +41,29 @@
   outline-offset: 2px;
 }
 
-.compare-grid img {
+.compare-image {
+  position: relative;
+  background: #e4eee0;
+  min-width: 0;
+}
+
+.compare-image img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1.65;
-  object-fit: cover;
-  background: #e4eee0;
+  object-fit: contain;
+}
+
+.compare-image small {
+  position: absolute;
+  inset: auto 6px 6px 6px;
+  width: fit-content;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: #f9fbf7;
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .compare-copy {
@@ -55,12 +71,12 @@
   flex-direction: column;
   align-items: start;
   padding: clamp(13px,2vw,24px);
-  height: 100%;
+  flex: 1;
 }
 
 .compare-copy h3 {
   font-size: clamp(21px,3vw,38px);
-  letter-spacing: -.045em;
+  letter-spacing: -.018em;
 }
 
 .compare-copy p {
@@ -81,13 +97,12 @@
   .compare-grid {
     grid-template-columns: 1fr;
   }
-  .compare-grid a:has(img) {
+  .compare-grid a {
     display: grid;
     grid-template-columns: 100px minmax(0,1fr);
   }
-  .compare-grid img {
+  .compare-image img {
     height: 100%;
     aspect-ratio: auto;
-    object-fit: cover;
   }
 }

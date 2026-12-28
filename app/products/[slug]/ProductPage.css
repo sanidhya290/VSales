@@ -1,5 +1,5 @@
 .product-mast {
-  background: #edf5e9;
+  background: #f5f8f2;
   border-bottom: 1px solid var(--line);
   padding-block: 21px clamp(33px,4.5vw,59px);
 }
@@ -28,6 +28,7 @@
 
 .product-intro h1 {
   font-size: clamp(40px,6.5vw,87px);
+  line-height: 1.03;
   overflow-wrap: anywhere;
 }
 
@@ -46,6 +47,16 @@
 
 .product-intro .actions {
   margin-top: 19px;
+}
+
+.product-identify {
+  border-color: #a4bea0;
+  background: #eaf3e6;
+  color: #274627;
+}
+
+.product-identify:hover {
+  background: #dcecd5;
 }
 
 .product-sections {

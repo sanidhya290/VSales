@@ -23,6 +23,6 @@ export const catalogueBrands: Brand[] = [
   { name: 'Goodlon', logo: 'goodlon.png' },
   { name: 'Ambika', logo: 'ambika.png' },
   { name: 'Jhalani', logo: 'jhalani.png' },
-  { name: 'GIP' },
+  { name: 'GIP', logo: 'gip-hose-clip.jpg' },
   { name: 'Star', logo: 'star.png' },
 ];

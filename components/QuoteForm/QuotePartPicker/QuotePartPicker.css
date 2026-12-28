@@ -25,7 +25,12 @@
 
 .quote-part-options .MuiAutocomplete-paper {
   color: var(--ink);
-  font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+  font: 14px/1.5 var(--font-body);
+}
+
+.quote-part-picker .MuiFormHelperText-root,
+.quote-part-options .MuiAutocomplete-groupLabel {
+  font-family: var(--font-body);
 }
 
 .quote-part-options .MuiAutocomplete-listbox {

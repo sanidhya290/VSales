@@ -1,12 +1,12 @@
 .stock-section {
-  background: #f5f8f3;
+  background: #f1f6ee;
   border-block: 1px solid #d8e4d3;
 }
 
 .brand-list {
   margin-top: 12px;
   border: 1px solid #bdd0b6;
-  border-radius: 12px;
+  border-radius: 4px;
   background: white;
 }
 
@@ -20,7 +20,7 @@
   padding: 8px 13px;
   cursor: pointer;
   font-weight: 730;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 .brand-list summary::-webkit-details-marker {
@@ -63,13 +63,12 @@
   gap: 14px;
   margin-top: clamp(23px,4vw,55px);
   padding: clamp(16px,3vw,33px);
-  background: #deeed7;
-  border: 1px solid #c4d9bb;
-  border-radius: 14px;
+  background: #fff;
+  border-top: 3px solid #54784a;
 }
 
 .odd-size h3 {
-  font-size: clamp(26px,3.7vw,48px);
+  font-size: clamp(27px,3.7vw,44px);
 }
 
 .odd-size p {

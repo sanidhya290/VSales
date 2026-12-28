@@ -1,16 +1,44 @@
-.featured-panel {
-  margin-block: 18px;
-}
-
-.featured-panel:not([hidden]) {
-  animation: arrive .32s var(--ease) both;
+.featured-panel h3 {
+  font-size: clamp(30px, 4vw, 53px);
+  letter-spacing: -.022em;
+  line-height: 1.04;
 }
 
 .featured-panel p {
-  margin-block: 12px;
+  margin-block: 10px 17px;
+  max-width: 48ch;
   color: var(--muted);
 }
 
+.featured-products {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.featured-products a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 43px;
+  padding: 7px 5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.featured-products a:hover {
+  background: #f0f6ed;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.featured-products a:focus-visible {
+  outline-offset: -3px;
+}
+
 .featured-panel .actions {
-  margin-top: 15px;
+  margin-top: 19px;
 }

@@ -44,14 +44,17 @@
 }
 
 .gallery-frame figcaption {
-  padding: 10px 13px;
+  display: grid;
+  gap: 2px;
+  padding: 11px 15px 13px;
+  border-top: 1px solid #c3d2bd;
   color: var(--muted);
   font-size: 13px;
 }
 
 .gallery-frame figcaption strong {
-  color: var(--ink);
-  margin-right: 5px;
+  font: 700 1.15rem/1.15 var(--font-display);
+  color: #274627;
 }
 
 .gallery-thumbs {

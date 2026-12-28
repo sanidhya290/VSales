@@ -9,12 +9,12 @@ export default function FeaturedPanel({ range, hidden }: { range: FeaturedRange;
          aria-labelledby={'tab-' + range.id} hidden={hidden}>
       <h3>{range.title}</h3>
       <p>{range.guide}</p>
-      <ul className="pills">{range.items.slice(0, 3).map(item => (
-        <li key={item.slug}><a href={productPath(item.slug)}>{item.name}</a></li>
+      <ul className="featured-products">{range.items.slice(0, 3).map(item => (
+        <li key={item.slug}><a href={productPath(item.slug)}>{item.name}<span aria-hidden="true">→</span></a></li>
       ))}</ul>
       <div className="actions">
-        <a className="button button-dark" href={quotePath(range.title)}>Get a quote ↗</a>
-        <a className="text-link" href={rangePath(range.id)}>View range ↗</a>
+        <a className="button button-dark" href={rangePath(range.id)}>Browse this range <span aria-hidden="true">→</span></a>
+        <a className="text-link" href={quotePath(range.title)}>Get a quote</a>
       </div>
     </div>
   );

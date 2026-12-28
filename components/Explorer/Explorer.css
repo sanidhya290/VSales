@@ -3,27 +3,25 @@
 }
 
 .explorer .section-heading h2 {
-  max-width: 12ch;
+  max-width: 19ch;
+  font-size: clamp(34px, 5vw, 67px);
 }
 
 .jump-anchor {
   display: block;
-  scroll-margin-top: 16px;
 }
 
 .deck {
   display: grid;
-  grid-template-columns: 1.13fr .87fr;
-  border: 1px solid #c5d5bf;
-  border-radius: 19px;
-  overflow: hidden;
-  background: #f3f8f0;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  border: 1px solid var(--line);
+  border-top: 0;
 }
 
 .stage {
   position: relative;
-  min-height: 390px;
-  background: #dcebd8;
+  min-height: 410px;
+  background: #e1eddd;
   touch-action: pan-y;
   overflow: hidden;
 }
@@ -35,89 +33,38 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  animation: image-reveal .48s var(--ease) both;
-}
-
-.stage::after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid #40564345;
-  border-radius: 10px;
-  pointer-events: none;
+  animation: range-image-in 150ms var(--ease);
 }
 
 .stage figcaption {
   position: absolute;
-  z-index: 1;
-  bottom: 20px;
-  left: 20px;
-  border-radius: 30px;
-  background: #edf7e8;
-  padding: 5px 8px;
-  font: 700 12px/1.4 Consolas,monospace;
+  bottom: 11px;
+  left: 11px;
+  padding: 4px 7px;
+  background: #f9fbf7;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .deck-copy {
-  padding: clamp(18px,3.7vw,54px);
-  align-self: center;
+  display: grid;
+  align-content: center;
+  row-gap: clamp(16px, 3vw, 27px);
+  padding: clamp(18px, 3.4vw, 47px);
 }
 
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+@keyframes range-image-in {
+  from { opacity: .7; }
+  to { opacity: 1; }
 }
 
-.tabs button {
-  background: #fff;
-  border: 1px solid #aebfa6;
-  border-radius: 24px;
-  color: var(--ink);
-  min-height: 42px;
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 720;
-}
-
-.tabs button[aria-selected=true] {
-  background: var(--ink);
-  color: white;
-  border-color: var(--ink);
-}
-
-.tabs button:not([aria-selected=true]):hover {
-  background: #e1eddb;
-}
-
-.stepper button {
-  min-width: 42px;
-  font-size: 17px;
-}
-
-@keyframes image-reveal {
-  from {
-    opacity: .55;
-    transform: scale(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media(max-width:670px) {
+@media (max-width: 720px) {
   .deck {
     grid-template-columns: 1fr;
   }
+
   .stage {
     min-height: 0;
-    aspect-ratio: 1.4;
-  }
-  .stage img {
-    object-position: center 55%;
-  }
-  .deck-copy {
-    padding: 14px;
+    aspect-ratio: 4 / 3;
   }
 }

@@ -12,7 +12,13 @@
 
   .header-row .brand {
     min-height: 44px;
-    font-size: 17px;
+    font-size: clamp(19px, 5.6vw, 23px);
+  }
+
+  .header-row .brand span {
+    width: 31px;
+    height: 31px;
+    font-size: 15px;
   }
 
   .header-nav {
@@ -85,5 +91,9 @@
     min-height: 48px;
     padding-inline: 13px;
     border-radius: 9px;
+  }
+
+  .header-mobile-nav .header-phone {
+    justify-content: start;
   }
 }

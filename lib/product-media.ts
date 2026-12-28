@@ -8,7 +8,16 @@ export type ProductView = {
   family?: boolean;
 };
 
-export const beltMedia: Record<string, ProductView[] | undefined> = {
+const itemMedia: Record<string, ProductView[] | undefined> = {
+  'pneumatic-tools': [
+    { file: 'pneumatic-ratchet-example', label: 'Air ratchet', alt: 'Pneumatic ratchet with a metal air inlet', caption: 'Check the air connector, drive size and pressure rating on the tool.' },
+  ],
+  'pvc-hammers': [
+    { file: 'soft-face-hammer-example', label: 'Soft-face hammer', alt: 'Workshop hammer with pale plastic striking faces', caption: 'Compare the diameter and material of the striking faces.' },
+  ],
+  pliers: [
+    { file: 'combination-pliers-example', label: 'Combination pliers', alt: 'Combination pliers with black grips and serrated jaws', caption: 'Check the jaw shape and overall length against the tool you need.' },
+  ],
   'v-belts': [
     { file: 'v-belt-overview', label: 'Whole belt', alt: 'Continuous loop of a classic black wrapped V-belt', caption: 'Start with the overall shape and the printing on the outside of your old belt.' },
     { file: 'v-belt-profile', label: 'Cross section', alt: 'Cut end of a V-belt with a wide top, narrow bottom and two sloping sides', caption: 'The wider top and narrower base form the wedge profile.' },
@@ -38,11 +47,11 @@ export const familyDetails = {
 };
 
 export function productMedia(item: Product, group: ProductGroup): ProductView[] {
-  return beltMedia[item.slug] || [{
+  return itemMedia[item.slug] ?? [{
     file: group.id,
-    label: 'Range example',
+    label: 'Range illustration',
     alt: familyDetails[group.id].imageAlt,
-    caption: 'Illustrative photo of the ' + group.title.toLowerCase() + ' range.',
+    caption: familyDetails[group.id].clue + '.',
     family: true,
   }];
 }

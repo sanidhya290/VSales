@@ -2,7 +2,8 @@
   padding: clamp(17px,3.5vw,41px);
   background: white;
   border: 1px solid #c7d7c0;
-  border-radius: 19px;
+  border-radius: 5px;
+  border-top: 3px solid #54784a;
 }
 
 .quote-form {

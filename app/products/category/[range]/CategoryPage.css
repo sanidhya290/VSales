@@ -1,5 +1,5 @@
 .category-mast {
-  background: #edf5e9;
+  background: #f5f8f2;
   border-bottom: 1px solid var(--line);
 }
 
@@ -33,7 +33,7 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 18px;
+  border: 1px solid var(--line);
 }
 
 .category-list {

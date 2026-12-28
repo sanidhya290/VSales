@@ -1,9 +1,11 @@
 import './ProductComparison.css';
-import { productPath, type Product } from '../../lib/catalog';
+import { productPath, type Product, type ProductGroup } from '../../lib/catalog';
 import { identification } from '../../lib/product-guide';
-import { beltMedia } from '../../lib/product-media';
+import { productMedia } from '../../lib/product-media';
 
-export default function ProductComparison({ related, rangeLink }: { related: Product[]; rangeLink: string }) {
+export default function ProductComparison({ related, rangeLink, group }: {
+  related: Product[]; rangeLink: string; group: ProductGroup;
+}) {
   return (
     <section className="compare-products" aria-labelledby="related-products">
       <div className="section-heading">
@@ -12,11 +14,15 @@ export default function ProductComparison({ related, rangeLink }: { related: Pro
       </div>
       <ul className="compare-grid">
         {related.map(product => {
-          const photo = beltMedia[product.slug]?.[0];
+          const [photo] = productMedia(product, group);
           return (
             <li key={product.slug}>
               <a href={productPath(product.slug)}>
-                {photo && <img src={'/images/' + photo.file + '.jpg'} alt="" width="525" height="525" loading="lazy" />}
+                <div className="compare-image">
+                  <img src={'/images/' + photo.file + '.jpg'} alt={photo.family ? '' : photo.alt}
+                    width="525" height="525" loading="lazy" decoding="async" />
+                  {photo.family && <small>Range illustration</small>}
+                </div>
                 <div className="compare-copy">
                   <h3>{product.name}</h3>
                   <p>{identification(product).appearance}</p>
